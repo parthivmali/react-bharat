@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+playground/dist/
+*.tgz
+*.log
+.DS_Store

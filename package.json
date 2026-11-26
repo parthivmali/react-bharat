@@ -1,0 +1,292 @@
+{
+  "name": "react-bharat",
+  "version": "0.1.0",
+  "description": "Indian validators, formatters, tax helpers, lookups and headless React inputs (PAN, GSTIN, IFSC, Aadhaar, UPI, mobile, PIN, OTP, vehicle and more). Zero runtime dependencies.",
+  "keywords": [
+    "india",
+    "react",
+    "pan",
+    "gstin",
+    "ifsc",
+    "aadhaar",
+    "upi",
+    "pincode",
+    "otp",
+    "inr",
+    "gst",
+    "validation",
+    "headless"
+  ],
+  "license": "MIT",
+  "homepage": "https://parthivmali.github.io/react-bharat/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parthivmali/react-bharat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/parthivmali/react-bharat/issues"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./validators": {
+      "import": {
+        "types": "./dist/validators/index.d.mts",
+        "default": "./dist/validators/index.mjs"
+      },
+      "require": {
+        "types": "./dist/validators/index.d.cts",
+        "default": "./dist/validators/index.cjs"
+      }
+    },
+    "./format": {
+      "import": {
+        "types": "./dist/format/index.d.mts",
+        "default": "./dist/format/index.mjs"
+      },
+      "require": {
+        "types": "./dist/format/index.d.cts",
+        "default": "./dist/format/index.cjs"
+      }
+    },
+    "./tax": {
+      "import": {
+        "types": "./dist/tax/index.d.mts",
+        "default": "./dist/tax/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tax/index.d.cts",
+        "default": "./dist/tax/index.cjs"
+      }
+    },
+    "./upi": {
+      "import": {
+        "types": "./dist/upi/index.d.mts",
+        "default": "./dist/upi/index.mjs"
+      },
+      "require": {
+        "types": "./dist/upi/index.d.cts",
+        "default": "./dist/upi/index.cjs"
+      }
+    },
+    "./data": {
+      "import": {
+        "types": "./dist/data/index.d.mts",
+        "default": "./dist/data/index.mjs"
+      },
+      "require": {
+        "types": "./dist/data/index.d.cts",
+        "default": "./dist/data/index.cjs"
+      }
+    },
+    "./inputs": {
+      "import": {
+        "types": "./dist/inputs/index.d.mts",
+        "default": "./dist/inputs/index.mjs"
+      },
+      "require": {
+        "types": "./dist/inputs/index.d.cts",
+        "default": "./dist/inputs/index.cjs"
+      }
+    },
+    "./lookup": {
+      "import": {
+        "types": "./dist/lookup/index.d.mts",
+        "default": "./dist/lookup/index.mjs"
+      },
+      "require": {
+        "types": "./dist/lookup/index.d.cts",
+        "default": "./dist/lookup/index.cjs"
+      }
+    },
+    "./zod": {
+      "import": {
+        "types": "./dist/zod/index.d.mts",
+        "default": "./dist/zod/index.mjs"
+      },
+      "require": {
+        "types": "./dist/zod/index.d.cts",
+        "default": "./dist/zod/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "validators": [
+        "./dist/validators/index.d.ts"
+      ],
+      "format": [
+        "./dist/format/index.d.ts"
+      ],
+      "tax": [
+        "./dist/tax/index.d.ts"
+      ],
+      "upi": [
+        "./dist/upi/index.d.ts"
+      ],
+      "data": [
+        "./dist/data/index.d.ts"
+      ],
+      "inputs": [
+        "./dist/inputs/index.d.ts"
+      ],
+      "lookup": [
+        "./dist/lookup/index.d.ts"
+      ],
+      "zod": [
+        "./dist/zod/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && rollup -c && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p playground/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "size": "size-limit",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "check": "npm run typecheck && npm run lint && npm run coverage && npm run build && npm run verify:dist && npm run size",
+    "playground": "vite --config playground/vite.config.ts",
+    "playground:build": "vite build --config playground/vite.config.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "zod": "^3.23.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "size-limit": [
+    {
+      "name": "validators",
+      "path": "dist/validators/index.mjs",
+      "import": "*",
+      "limit": "4 kB",
+      "gzip": true
+    },
+    {
+      "name": "validators: { isValidPAN } only (tree-shaken)",
+      "path": "dist/validators/index.mjs",
+      "import": "{ isValidPAN }",
+      "limit": "1 kB",
+      "gzip": true
+    },
+    {
+      "name": "validators: { isValidGSTIN } only (tree-shaken, includes state table)",
+      "path": "dist/validators/index.mjs",
+      "import": "{ isValidGSTIN }",
+      "limit": "2 kB",
+      "gzip": true
+    },
+    {
+      "name": "format",
+      "path": "dist/format/index.mjs",
+      "import": "*",
+      "limit": "3 kB",
+      "gzip": true
+    },
+    {
+      "name": "tax",
+      "path": "dist/tax/index.mjs",
+      "import": "*",
+      "limit": "1.5 kB",
+      "gzip": true
+    },
+    {
+      "name": "lookup",
+      "path": "dist/lookup/index.mjs",
+      "import": "*",
+      "limit": "2.5 kB",
+      "ignore": [
+        "react"
+      ],
+      "gzip": true
+    },
+    {
+      "name": "zod",
+      "path": "dist/zod/index.mjs",
+      "import": "*",
+      "limit": "4 kB",
+      "ignore": [
+        "zod"
+      ],
+      "gzip": true
+    },
+    {
+      "name": "full package (react-bharat)",
+      "path": "dist/index.mjs",
+      "import": "*",
+      "limit": "15 kB",
+      "ignore": [
+        "react",
+        "react-dom",
+        "qrcode",
+        "zod"
+      ],
+      "gzip": true
+    }
+  ],
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@eslint/js": "^9.39.5",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@size-limit/preset-small-lib": "^11.2.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.14.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rollup": "^4.68.8",
+    "size-limit": "^11.2.0",
+    "tslib": "^2.9.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7",
+    "zod": "^4.6.7"
+  }
+}

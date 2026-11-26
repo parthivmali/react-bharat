@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "react-bharat": ["../src/index.ts"],
+      "react-bharat/*": ["../src/*/index.ts"]
+    }
+  },
+  "include": ["."]
+}
